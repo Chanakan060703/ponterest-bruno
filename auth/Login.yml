@@ -1,0 +1,53 @@
+info:
+  name: Login
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BaseURL}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email":"admin123@gmail.com",
+        "password":"admin123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody(); // Bruno response body (string)
+        let json = {};
+        try { json = JSON.parse(body); } catch {}
+
+        let token =
+          json?.token ??
+          json?.accessToken ??
+          json?.data?.token ??
+          json?.data?.accessToken;
+
+        if (!token) {
+          const auth = res.getHeader("authorization") || res.getHeader("Authorization");
+          if (auth && auth.toLowerCase().startsWith("bearer ")) token = auth.slice(7);
+        }
+
+        if (!token) {
+          const setCookie = res.getHeader("set-cookie");
+          if (setCookie) {
+            const m = String(setCookie).match(/(?:^|;\s*)jwt=([^;]+)/);
+            if (m) token = decodeURIComponent(m[1]);
+          }
+        }
+
+        if (!token) throw new Error("token not found in response");
+
+        bru.setEnvVar("token", token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

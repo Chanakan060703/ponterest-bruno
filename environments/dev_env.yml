@@ -1,0 +1,6 @@
+name: dev_env
+variables:
+  - name: BaseURL
+    value: https://ponterest-dev-api.onrender.com
+  - secret: true
+    name: token

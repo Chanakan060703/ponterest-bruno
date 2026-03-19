@@ -1,0 +1,27 @@
+info:
+  name: UploadImage
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{BaseURL}}/images/upload-image"
+  body:
+    type: multipart-form
+    data:
+      - name: imageId
+        type: text
+        value: "1"
+        contentType: Text
+      - name: file
+        type: file
+        value:
+          - C:\Users\Apatz\Downloads\Hamburger .jpg
+        contentType: File
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

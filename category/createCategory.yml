@@ -1,0 +1,21 @@
+info:
+  name: createCategory
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BaseURL}}/categories"
+  body:
+    type: json
+    data: |-
+      {
+        "name":"Art"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

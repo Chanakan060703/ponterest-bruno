@@ -1,0 +1,24 @@
+info:
+  name: createImage
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BaseURL}}/images"
+  body:
+    type: json
+    data: |-
+      {
+        "name":"Hamburger",
+        "url":"",
+        "categoryId":"3",
+        "tagIds":[1,2]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
